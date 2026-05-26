@@ -1,0 +1,6 @@
+mi-primer-pipeline/
+│
+├── index.html
+└── .github/
+    └── workflows/
+        └── main.yml
