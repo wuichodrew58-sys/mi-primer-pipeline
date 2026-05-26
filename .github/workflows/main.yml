@@ -1,6 +1,25 @@
-mi-primer-pipeline/
-│
-├── index.html
-└── .github/
-    └── workflows/
-        └── main.yml
+name: Mi Primer Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  linter:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar HTMLHint
+        run: npm install -g htmlhint
+
+      - name: Ejecutar Linter
+        run: htmlhint index.html
